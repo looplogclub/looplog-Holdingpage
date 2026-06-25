@@ -33,9 +33,9 @@ export default function Home() {
     }
 
     setEmail('')
-    setMessage(
-      "🎉 You're on the waitlist! We'll invite new riders in batches as LoopLog grows."
-    )
+setMessage(
+  "🎉 Welcome aboard! You're on the LoopLog beta waitlist. We'll be inviting riders in waves as we prepare for launch."
+)
     setSaving(false)
   }
 
@@ -134,7 +134,7 @@ export default function Home() {
                 disabled={saving}
                 className="mt-3 w-full rounded-full bg-amber-400 px-6 py-5 font-bold text-black transition hover:bg-amber-300 disabled:cursor-not-allowed disabled:opacity-60"
               >
-                {saving ? 'Joining...' : 'Request beta access'}
+                {saving ? 'Joining...' : 'Join the Beta'}
               </button>
 
               {message && (
