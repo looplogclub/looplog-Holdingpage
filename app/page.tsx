@@ -20,27 +20,22 @@ export default function Home() {
     })
 
     if (error) {
+      console.error(error)
+
       if (error.code === '23505') {
         setMessage("You're already on the waitlist.")
-} else {
-  console.error(error)
-if (error.code === '23505') {
-
-  setMessage("You're already on the waitlist.")
-
-} else {
-
-  setMessage("Something went wrong. Please try again.")
-
-} 
-}
+      } else {
+        setMessage('Something went wrong. Please try again.')
+      }
 
       setSaving(false)
       return
     }
 
     setEmail('')
-    setMessage("🎉 You're on the waitlist! We'll invite new riders in batches as LoopLog grows.")
+    setMessage(
+      "🎉 You're on the waitlist! We'll invite new riders in batches as LoopLog grows."
+    )
     setSaving(false)
   }
 
@@ -52,44 +47,78 @@ if (error.code === '23505') {
           backgroundImage: "url('/images/stardust-hero.png')",
         }}
       >
-        <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/35 to-black" />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/35 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/85 via-black/45 to-black" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/50 to-black/10" />
 
-        <header className="relative z-10 flex items-center justify-between px-5 py-5 sm:px-8 lg:px-14">
-          <div className="text-sm font-bold tracking-[0.35em] text-white">
+        <header className="relative z-10 flex items-center justify-between px-6 py-5 sm:px-10 lg:px-16">
+          <div className="text-sm font-black tracking-[0.35em] text-white">
             LOOPLOG
           </div>
 
           <a
             href="#join"
-            className="rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/20"
+            className="rounded-full border border-amber-300/30 bg-amber-400 px-5 py-2 text-sm font-bold text-black transition hover:bg-amber-300"
           >
-            Join the queue
+            Join the beta
           </a>
         </header>
 
-        <div className="relative z-10 flex min-h-[calc(100svh-84px)] items-end px-5 pb-12 sm:items-center sm:px-8 lg:px-16">
-          <div className="max-w-2xl">
-            <p className="mb-4 text-xs font-bold uppercase tracking-[0.3em] text-amber-300">
-              Coming soon
-            </p>
+        <div className="relative z-10 flex min-h-[calc(100svh-84px)] items-center px-6 sm:px-10 lg:px-16">
+          <div className="grid w-full max-w-7xl gap-16 lg:grid-cols-[1.25fr_0.75fr] lg:items-center">
+            <div>
+              <p className="mb-5 text-xs font-bold uppercase tracking-[0.3em] text-amber-300">
+                The digital passport for theme park fans
+              </p>
 
-            <h1 className="text-5xl font-black leading-[0.92] tracking-tight sm:text-6xl lg:text-7xl">
-              Track every thrill.
-              <br />
-              Share every ride.
-            </h1>
+              <h1 className="max-w-4xl text-6xl font-black leading-[0.88] tracking-tight sm:text-7xl lg:text-[6rem]">
+                Track your entire
+                <br />
+                theme park journey.
+              </h1>
 
-            <p className="mt-5 max-w-md text-base leading-7 text-white/75 sm:text-lg">
-              LoopLog is a new way for coaster fans to log rides, build counts,
-              earn milestones, and join a global community of riders.
-            </p>
+              <p className="mt-7 max-w-2xl text-base leading-8 text-white/75 sm:text-lg">
+                Log coasters, dark rides, water rides, shows and more. Build
+                your digital passport, unlock achievements, and share your
+                adventures with theme park fans around the world.
+              </p>
+
+              <div className="mt-7 flex flex-wrap gap-3 text-sm font-semibold text-white/80">
+                {[
+                  '🎢 Coasters',
+                  '🏰 Dark rides',
+                  '🌊 Water rides',
+                  '🎡 Flat rides',
+                  '🚂 Transport',
+                  '🎭 Shows',
+                ].map((item) => (
+                  <span
+                    key={item}
+                    className="rounded-full border border-white/10 bg-white/10 px-5 py-3 backdrop-blur"
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </div>
 
             <form
               id="join"
               onSubmit={handleSubmit}
-              className="mt-8 max-w-md rounded-3xl border border-white/10 bg-black/50 p-4 backdrop-blur-md"
+              className="max-w-md rounded-[32px] border border-white/10 bg-black/65 p-8 shadow-2xl shadow-amber-950/20 backdrop-blur-md"
             >
+              <p className="text-xs font-bold uppercase tracking-[0.25em] text-amber-300">
+                Beta access
+              </p>
+
+              <h2 className="mt-3 text-3xl font-black">
+                Be one of the first riders in.
+              </h2>
+
+              <p className="mt-3 text-sm leading-6 text-white/60">
+                Join the waitlist and we’ll invite early users in batches as
+                LoopLog opens up.
+              </p>
+
               <input
                 type="email"
                 placeholder="Enter your email"
@@ -97,37 +126,46 @@ if (error.code === '23505') {
                 autoComplete="email"
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
-                className="w-full rounded-full border border-white/15 bg-white/10 px-5 py-4 text-white placeholder:text-white/50 outline-none transition focus:border-amber-300"
+                className="mt-6 w-full rounded-full border border-white/15 bg-white/10 px-5 py-4 text-white placeholder:text-white/50 outline-none transition focus:border-amber-300"
               />
 
               <button
                 type="submit"
                 disabled={saving}
-                className="mt-3 w-full rounded-full bg-amber-400 px-6 py-4 font-bold text-black transition hover:bg-amber-300 disabled:cursor-not-allowed disabled:opacity-60"
+                className="mt-3 w-full rounded-full bg-amber-400 px-6 py-5 font-bold text-black transition hover:bg-amber-300 disabled:cursor-not-allowed disabled:opacity-60"
               >
-                {saving ? 'Joining...' : 'Join the queue'}
+                {saving ? 'Joining...' : 'Request beta access'}
               </button>
 
               {message && (
-                <p className="mt-3 text-center text-sm text-amber-200">
+                <p className="mt-4 text-center text-sm text-amber-200">
                   {message}
                 </p>
               )}
 
-              <p className="mt-3 text-center text-xs text-white/50">
-                Early access. No spam.
+              <p className="mt-4 text-center text-xs text-white/50">
+                Early access. No spam. Built for theme park fans.
               </p>
             </form>
           </div>
         </div>
       </section>
 
-      <section className="px-5 py-16 sm:px-8 lg:px-16">
+      <section className="px-6 py-16 sm:px-10 lg:px-16">
         <div className="mx-auto grid max-w-6xl gap-4 sm:grid-cols-3">
           {[
-            ['Log', 'Save every coaster you ride and build your personal count.'],
-            ['Earn', 'Unlock badges, milestones, and future rewards.'],
-            ['Join', 'Connect with coaster fans and compare rides worldwide.'],
+            [
+              'Log everything',
+              'Track coasters, dark rides, water rides, shows, transport rides and more.',
+            ],
+            [
+              'Build your passport',
+              'Turn every park visit into stamps, stats, badges and memories.',
+            ],
+            [
+              'Share your journey',
+              'Create a public profile and compare adventures with theme park fans worldwide.',
+            ],
           ].map(([title, text]) => (
             <div
               key={title}
