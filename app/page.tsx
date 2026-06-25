@@ -1,4 +1,49 @@
+'use client'
+
+import { FormEvent, useState } from 'react'
+import { supabase } from '@/lib/supabase'
+
 export default function Home() {
+  const [email, setEmail] = useState('')
+  const [saving, setSaving] = useState(false)
+  const [message, setMessage] = useState('')
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    setSaving(true)
+    setMessage('')
+
+    const { error } = await supabase.from('beta_waitlist').insert({
+      name: email,
+      email,
+      status: 'pending',
+    })
+
+    if (error) {
+      if (error.code === '23505') {
+        setMessage("You're already on the waitlist.")
+} else {
+  console.error(error)
+if (error.code === '23505') {
+
+  setMessage("You're already on the waitlist.")
+
+} else {
+
+  setMessage("Something went wrong. Please try again.")
+
+} 
+}
+
+      setSaving(false)
+      return
+    }
+
+    setEmail('')
+    setMessage("🎉 You're on the waitlist! We'll invite new riders in batches as LoopLog grows.")
+    setSaving(false)
+  }
+
   return (
     <main className="min-h-screen bg-black text-white">
       <section
@@ -42,29 +87,32 @@ export default function Home() {
 
             <form
               id="join"
-              action="https://assets.mailerlite.com/jsonp/2353004/forms/189184314595870149/subscribe"
-              method="post"
-              target="_blank"
+              onSubmit={handleSubmit}
               className="mt-8 max-w-md rounded-3xl border border-white/10 bg-black/50 p-4 backdrop-blur-md"
             >
               <input
                 type="email"
-                name="fields[email]"
                 placeholder="Enter your email"
                 required
                 autoComplete="email"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
                 className="w-full rounded-full border border-white/15 bg-white/10 px-5 py-4 text-white placeholder:text-white/50 outline-none transition focus:border-amber-300"
               />
 
-              <input type="hidden" name="ml-submit" value="1" />
-              <input type="hidden" name="anticsrf" value="true" />
-
               <button
                 type="submit"
-                className="mt-3 w-full rounded-full bg-amber-400 px-6 py-4 font-bold text-black transition hover:bg-amber-300"
+                disabled={saving}
+                className="mt-3 w-full rounded-full bg-amber-400 px-6 py-4 font-bold text-black transition hover:bg-amber-300 disabled:cursor-not-allowed disabled:opacity-60"
               >
-                Join the queue
+                {saving ? 'Joining...' : 'Join the queue'}
               </button>
+
+              {message && (
+                <p className="mt-3 text-center text-sm text-amber-200">
+                  {message}
+                </p>
+              )}
 
               <p className="mt-3 text-center text-xs text-white/50">
                 Early access. No spam.
@@ -77,9 +125,9 @@ export default function Home() {
       <section className="px-5 py-16 sm:px-8 lg:px-16">
         <div className="mx-auto grid max-w-6xl gap-4 sm:grid-cols-3">
           {[
-            ["Log", "Save every coaster you ride and build your personal count."],
-            ["Earn", "Unlock badges, milestones, and future rewards."],
-            ["Join", "Connect with coaster fans and compare rides worldwide."],
+            ['Log', 'Save every coaster you ride and build your personal count.'],
+            ['Earn', 'Unlock badges, milestones, and future rewards.'],
+            ['Join', 'Connect with coaster fans and compare rides worldwide.'],
           ].map(([title, text]) => (
             <div
               key={title}
