@@ -50,17 +50,25 @@ setMessage(
         <div className="absolute inset-0 bg-gradient-to-b from-black/85 via-black/45 to-black" />
         <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/50 to-black/10" />
 
-        <header className="relative z-10 flex items-center justify-between px-6 py-5 sm:px-10 lg:px-16">
-          <div className="text-sm font-black tracking-[0.35em] text-white">
+        <header className="relative z-10 flex items-center justify-between gap-3 px-4 py-5 sm:px-10 lg:px-16">
+          <div className="text-sm font-black tracking-[0.25em] text-white sm:tracking-[0.35em]">
             LOOPLOG
           </div>
 
-          <a
-            href="#join"
-            className="rounded-full border border-amber-300/30 bg-amber-400 px-5 py-2 text-sm font-bold text-black transition hover:bg-amber-300"
-          >
-            Join the beta
-          </a>
+          <div className="flex items-center gap-2 sm:gap-3">
+            <a
+              href="https://app.looplog.club/login"
+              className="whitespace-nowrap rounded-full border border-white/25 px-3.5 py-2 text-sm font-bold text-white transition hover:bg-white/10 sm:px-5"
+            >
+              Log in
+            </a>
+            <a
+              href="#join"
+              className="whitespace-nowrap rounded-full border border-amber-300/30 bg-amber-400 px-3.5 py-2 text-sm font-bold text-black transition hover:bg-amber-300 sm:px-5"
+            >
+              Join the beta
+            </a>
+          </div>
         </header>
 
         <div className="relative z-10 flex min-h-[calc(100svh-84px)] items-center px-6 sm:px-10 lg:px-16">
