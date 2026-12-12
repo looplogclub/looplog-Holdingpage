@@ -23,7 +23,7 @@ export default function Home() {
       console.error(error)
 
       if (error.code === '23505') {
-        setMessage("You're already on the waitlist.")
+        setMessage("You're already on the list. Check your inbox and junk folder for an email from LoopLog.")
       } else {
         setMessage('Something went wrong. Please try again.')
       }
@@ -34,7 +34,7 @@ export default function Home() {
 
     setEmail('')
 setMessage(
-  "🎉 Welcome aboard! You're on the LoopLog beta waitlist. We'll be inviting riders in waves as we prepare for launch."
+  "🎉 Welcome aboard! We've just emailed you what happens next. If you can't see it, check your junk folder."
 )
     setSaving(false)
   }
@@ -123,8 +123,8 @@ setMessage(
               </h2>
 
               <p className="mt-3 text-sm leading-6 text-white/60">
-                Join the waitlist and we’ll invite early users in batches as
-                LoopLog opens up.
+                Join the list and we’ll email your invite as soon as there’s a
+                space.
               </p>
 
               <input
